@@ -1,9 +1,16 @@
 package com.example.app;
 
+import java.io.DataInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+
 import com.example.commande.GestionnaireCommande;
 import javafx.fxml.FXML;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.FileChooser;
+import javafx.stage.Window;
+
 import com.example.modele.ImageModele;
 import com.example.modele.Perspective;
 import com.example.vue.VuePerspective;
@@ -19,6 +26,9 @@ public class MainController {
     private Perspective perspective1;
     private Perspective perspective2;
     private Perspective perspectiveActive;
+    private FileChooser fileChooser = new FileChooser();
+
+  
 
     @FXML
     public void initialize() {
@@ -35,11 +45,14 @@ public class MainController {
         panneauPerspective2.setCenter(vuePersp2);
         
         perspectiveActive = perspective1; 
+        fileChooser.setTitle("Choisir une image");
     }
 
     @FXML
     public void ouvrirImage() {
-        String chemin = "chemin/vers/image.jpg";
+        File fichier = fileChooser.showOpenDialog(panneauVignette.getScene().getWindow());
+        String chemin = fichier.getAbsolutePath();
+        System.out.println("Chemin choisi : " + chemin);
         imageModele.setImage(chemin);
     }
 

@@ -4,9 +4,9 @@ import com.example.observer.Observable;
 import javafx.scene.image.Image;
 import java.io.Serializable;
 
-public class ImageModele extends Observable implements Serializable {
+public class ImageModele extends Observable   {
     private String chemin;
-    private transient Image image;
+    private Image image;
 
     public Image getImage() {
         return image;
