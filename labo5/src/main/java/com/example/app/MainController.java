@@ -26,7 +26,7 @@ public class MainController {
     private Perspective perspective1;
     private Perspective perspective2;
     private Perspective perspectiveActive;
-    private FileChooser fileChooser = new FileChooser();
+    private FileChooser ChoisirFichier = new FileChooser();
 
   
 
@@ -45,12 +45,12 @@ public class MainController {
         panneauPerspective2.setCenter(vuePersp2);
         
         perspectiveActive = perspective1; 
-        fileChooser.setTitle("Choisir une image");
+        ChoisirFichier.setTitle("Choisir une image");
     }
 
     @FXML
     public void ouvrirImage() {
-        File fichier = fileChooser.showOpenDialog(panneauVignette.getScene().getWindow());
+        File fichier = ChoisirFichier.showOpenDialog(panneauVignette.getScene().getWindow());
         String chemin = fichier.getAbsolutePath();
         System.out.println("Chemin choisi : " + chemin);
         imageModele.setImage(chemin);
